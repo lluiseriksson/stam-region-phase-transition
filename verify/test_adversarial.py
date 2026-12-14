@@ -125,3 +125,27 @@ def test_adversarial_theorem5_scalar_bound_vs_matrix_violation():
         - 62.0 * np.log(2.0 + 9 * eps + 9 * eps**2)
     )
     assert log_W_mat > log_ub + 0.20
+
+
+def test_n2_diagonal_realization_all_d():
+    """Verify Theorem 1.1(a)/1.5(a) diagonal realization M1(t)=a*diag(t,1/t,1..1), M2(t)=b*diag(1/t,t,1..1) for d>=2."""
+    for d in [2, 3, 4, 5, 8]:
+        for a, b in [(1.0, 5.0), (0.3, 7.2), (2.5, 2.5)]:
+            # At t = 1, boundary u12 = a + b is attained exactly
+            diag1 = np.array([a, a] + [a] * (d - 2))
+            diag2 = np.array([b, b] + [b] * (d - 2))
+            assert abs(np.prod(diag1) ** (1.0 / d) - a) < 1e-12
+            assert abs(np.prod(diag2) ** (1.0 / d) - b) < 1e-12
+            assert abs(np.prod(diag1 + diag2) ** (1.0 / d) - (a + b)) < 1e-12
+            # For any c > a + b, solving t^2 + t^{-2} = (c^d / (a+b)^{d-2} - a^2 - b^2) / (a*b) hits c exactly
+            c = 1.75 * (a + b)
+            rhs = (c**d / ((a + b) ** (d - 2)) - a**2 - b**2) / (a * b)
+            assert rhs > 2.0
+            t2 = 0.5 * (rhs + np.sqrt(rhs**2 - 4.0))
+            t = np.sqrt(t2)
+            m1 = np.array([a * t, a / t] + [a] * (d - 2))
+            m2 = np.array([b / t, b * t] + [b] * (d - 2))
+            assert abs(np.prod(m1) ** (1.0 / d) - a) < 1e-11
+            assert abs(np.prod(m2) ** (1.0 / d) - b) < 1e-11
+            assert abs(np.prod(m1 + m2) ** (1.0 / d) - c) < 1e-11
+
