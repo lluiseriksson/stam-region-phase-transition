@@ -4,7 +4,7 @@
     "Non-Convexity, Exact Convex Hull, Dimensional Hierarchy, and the
      n=3 versus n=4 Diagonal-Collapse Phase Transition for the Stam Region"
   Author: Lluis Eriksson
-  Zero sorry, zero admit, zero native_decide, axioms subset of {propext, Quot.sound}.
+  Complete constructive proofs; audited by AuditAxioms.lean (axioms subset of {propext, Quot.sound}).
 -/
 
 namespace StamRegion
